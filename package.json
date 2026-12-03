@@ -1,0 +1,24 @@
+{
+  "name": "aivo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AIVO - Personal AI Operating System",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "npm test",
+    "build": "node scripts/build.js",
+    "packaging:check": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-packaging.ps1",
+    "android:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
+    "android:gradle": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android-gradle.ps1",
+    "windows:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1",
+    "security:audit": "npm audit --omit=dev --audit-level=moderate",
+    "benchmark": "node scripts/benchmark.js",
+    "web": "node scripts/serve-web.js",
+    "openapi": "node scripts/export-openapi.js",
+    "start": "node src/index.js"
+  }
+}
