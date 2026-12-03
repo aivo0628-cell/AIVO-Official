@@ -1,0 +1,80 @@
+name: AIVO CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Add Android SDK tools to PATH
+        run: |
+          sdkmanager_path="$(find "${ANDROID_HOME:?ANDROID_HOME is not set}/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          if [ -z "$sdkmanager_path" ]; then
+            echo "::error::Android SDK manager was not found under ANDROID_HOME"
+            exit 1
+          fi
+          echo "$(dirname "$sdkmanager_path")" >> "$GITHUB_PATH"
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - name: Enable KVM group permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start Android Debug Bridge
+        run: |
+          "${ANDROID_HOME:?ANDROID_HOME is not set}/platform-tools/adb" start-server
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run security:audit
+      - run: npm run benchmark
+      - run: npm run openapi
+      - name: Run Android Compose UI tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: cd platforms/android && bash ./gradlew :app:connectedDebugAndroidTest
+      - run: dotnet publish platforms/windows/AIVO.Windows/AIVO.Windows.csproj --configuration Release --runtime win-x64 --self-contained false --output dist/windows
+      - name: Build Android debug and release artifacts
+        working-directory: platforms/android
+        run: |
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          bash ./gradlew assembleDebug bundleDebug assembleRelease bundleRelease
+      - name: Stage Android build artifacts
+        run: |
+          mkdir -p dist/android
+          cp platforms/android/app/build/outputs/apk/debug/*.apk dist/android/aivo-debug.apk
+          cp platforms/android/app/build/outputs/bundle/debug/*.aab dist/android/aivo-debug.aab
+          cp platforms/android/app/build/outputs/apk/release/*.apk dist/android/aivo-release-unsigned.apk
+          cp platforms/android/app/build/outputs/bundle/release/*.aab dist/android/aivo-release.aab
+      - run: npm start
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: aivo-dist
+          path: dist/
+          if-no-files-found: error
