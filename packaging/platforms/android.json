@@ -1,0 +1,7 @@
+{
+  "platform": "android",
+  "target": ["apk", "aab"],
+  "status": "configuration-only",
+  "required": ["ANDROID_HOME", "Android SDK Platform", "Gradle-compatible JDK", "release keystore"],
+  "signing": "Environment/keystore only; no certificates or passwords stored"
+}

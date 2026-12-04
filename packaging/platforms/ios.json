@@ -1,0 +1,7 @@
+{
+  "platform": "ios",
+  "target": ["ipa"],
+  "status": "blocked",
+  "required": ["macOS", "Xcode", "Apple signing certificate", "provisioning profile", "Apple developer account"],
+  "signing": "Apple signing environment only; no credentials stored"
+}
