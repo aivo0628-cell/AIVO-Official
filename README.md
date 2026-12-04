@@ -7,7 +7,7 @@ Independent AIVO project workspace. The original `aivo0628-cell/AIVO` repository
 The official repository now contains a file-level mirror of the source branch `aivo0628-cell-aivo-os-implementation`:
 
 - 352 source paths are present.
-- 351 non-README Git blobs match the source repository exactly.
+- 350 source Git blobs match exactly; README and PHASE_TRACKER.md are intentionally maintained for AIVO-Official.
 - The official README is intentionally maintained for this repository.
 - All 62 Phase ZIP archives and all 124 extracted Phase specification files are present.
 - Core runtime, automated tests, Android, Windows, Web, backend, build scripts, packaging manifests, audits, and evidence files are included.
