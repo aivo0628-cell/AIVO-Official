@@ -1,0 +1,7 @@
+{
+  "platform": "windows",
+  "target": ["exe", "msix"],
+  "status": "configuration-only",
+  "required": ["Windows SDK", "MSIX packaging tools", "code-signing certificate"],
+  "signing": "Environment/certificate store only; no private key stored"
+}

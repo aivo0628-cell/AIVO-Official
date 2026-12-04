@@ -1,0 +1,7 @@
+{
+  "platform": "linux",
+  "target": ["appimage", "deb"],
+  "status": "configuration-only",
+  "required": ["AppImage tooling", "dpkg-deb", "maintainer metadata"],
+  "signing": "Optional detached package signature; no private key stored"
+}
