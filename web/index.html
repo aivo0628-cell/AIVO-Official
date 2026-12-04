@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AIVO</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <p class="eyebrow">One AI. Every Task.</p>
+        <h1 id="app-title">AIVO</h1>
+        <p class="subtitle">Personal AI Operating System</p>
+        <button id="microphone-toggle" type="button" aria-pressed="false">
+          Enable microphone
+        </button>
+        <p id="microphone-status" role="status" aria-live="polite">
+          Microphone off
+        </p>
+      </section>
+      <section class="status-grid" aria-label="AIVO status">
+        <article>
+          <h2>Privacy</h2>
+          <p>Local-first and microphone-off by default.</p>
+        </article>
+        <article>
+          <h2>Core</h2>
+          <p id="core-status">Loading runtime status...</p>
+        </article>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
