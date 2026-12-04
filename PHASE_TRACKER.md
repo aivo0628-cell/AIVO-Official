@@ -5,20 +5,24 @@ The uploaded specifications in `phase-specifications/Phase_01` through
 unchanged. `docs/PHASES.md` records an older, differently numbered audit and
 must not be used to infer completion of these uploaded phases.
 
-**Branch:** `aivo-rebuild-phase-01-to-62`
-**Current implementation focus:** Phase 01. The Kotlin/Compose Android shell
-compiles and debug/release APK/AAB builds pass. GitHub Actions run
-`46797366535` passed the Android UI tests and platform builds. The microphone
-permission instrumentation test has not run on a local device because no
-local emulator is available.
+**Official repository:** `aivo0628-cell/AIVO-Official`, branch `main`.
+**Mirrored source branch:** `aivo0628-cell/AIVO`,
+`aivo0628-cell-aivo-os-implementation`.
 
-**Latest audit evidence (2026-12-01):** 350 tracked files; no missing, empty, or
-exact-duplicate files. All 62 phase ZIPs pass CRC checks and their 124 extracted
-specification files exactly match the archives and decode as UTF-8. All 120
-tracked JavaScript files pass `node --check`; the Node suite passes 187/187 and
-`npm audit` reports zero vulnerabilities. Android debug/release APK/AAB, Windows
-publish, Node build, and Web smoke checks pass. See `docs/TEST_REPORT.md` for
-commands, artifact signing state, and remaining blockers.
+**Latest verified application CI checkpoint (2026-12-04):** GitHub Actions run
+`47250852308` passed on commit `60fc131`. The Node suite reported 192 tests,
+191 passed, 0 failed, and 1 skipped. Node build, security audit (0 vulnerabilities),
+Android emulator UI test, Android debug/release APK and AAB builds, and Windows
+win-x64 publish succeeded. The `aivo-dist` artifact contains 70 files
+(27,980,978 bytes). This run verifies the application source and platform files;
+later commits added Phase specification files and audit documentation. A CI run
+for the newest documentation/specification commit is tracked separately.
+
+**Import integrity (2026-12-04):** all 352 source paths are present in the official
+repository; all 351 non-README source blobs match by Git SHA. All 62 Phase ZIPs
+and 124 extracted Phase specification files are present. The official README is
+intentionally repository-specific. See `docs/OFFICIAL_IMPORT_AUDIT.md` for
+the import and CI evidence.
 
 Statuses describe evidence against the uploaded acceptance criteria:
 
@@ -58,8 +62,8 @@ completion.
 | 19 | Database, backup and synchronization | Partially Completed | Persistent state and backup modules exist under `src/core/storage`. User-controlled cloud sync, conflict resolution, and cross-device recovery are not verified. |
 | 20 | Performance and stability | Partially Completed | Benchmarking, health, and observability primitives exist. Cross-platform lifecycle, memory, media-performance, and device-profile acceptance tests remain outstanding. |
 | 21 | Automatic bug detection and self-healing | Not Verified | No verified self-healing engine or safe recovery-action audit trail. |
-| 22 | Testing and quality assurance | Partially Completed | `npm ci` and the full Node suite pass (187 tests); all 120 tracked JavaScript files pass syntax checks. Android Compose UI instrumentation passed in GitHub Actions run `46727620957`; local-device and full feature acceptance suites remain incomplete. |
-| 23 | APK/AAB, keystore security and CI release | Partially Completed | Debug/release APK and AAB build tasks pass; debug APK signature verifies. GitHub Actions run `46727620957` builds and stages all four artifacts. Release APK/AAB are unsigned; production signing remains outstanding. |
+| 22 | Testing and quality assurance | Partially Completed | GitHub Actions run `47250852308` reports 192 Node tests: 191 passed, 0 failed, 1 skipped. Android emulator UI instrumentation passed. Full feature acceptance, physical-device testing, and cross-platform acceptance remain incomplete. |
+| 23 | APK/AAB, keystore security and CI release | Partially Completed | GitHub Actions run `47250852308` successfully built and staged Android debug/release APK and AAB artifacts. Release APK/AAB are unsigned; production signing, protected keystore handling, and store submission remain outstanding. |
 | 24 | AIVO website and Web foundation | Partially Completed | `web/index.html`, `app.js`, and `styles.css` pass static-server tests and live local HTTP smoke checks. Marketing/content separation, authenticated Web Platform, and hosting/deployment are not implemented. |
 | 25 | Documentation and project delivery | Partially Completed | Repository setup, architecture, historical audit, all 62 specs, and this tracker exist. A complete current implementation report, limitations, and end-user setup guide remain outstanding. |
 | 26 | AI web search and research | Blocked | Local retrieval exists in `src/core/search/retrievalEngine.js`; no approved search provider or credentials are configured for real web research and sourced answers. |
@@ -96,7 +100,7 @@ completion.
 | 57 | Google Photos account and Picker integration | Blocked | No Google Photos OAuth client or official Picker integration is configured; no library access is claimed. |
 | 58 | Google Photos duplicate detection and cleanup | Not Verified | No Picker-scoped hash/similarity analysis, reviewable deletion list, approval, or verified guided cleanup flow. |
 | 59 | AIVO-owned creative intelligence | Partially Completed | General planning and provider abstractions exist. No integrated natural-language video/photo plan, preview, or approval-to-engine workflow. |
-| 60 | Complete integration, testing and stabilization | Partially Completed | Node tests and current CI platform builds pass. End-to-end acceptance across accounts, media, Google Photos, device pairing, synchronization, and native platforms is incomplete. |
+| 60 | Complete integration, testing and stabilization | Partially Completed | Node tests and CI Android/Windows builds passed in run `47250852308`. End-to-end acceptance across accounts, media, Google Photos, device pairing, synchronization, production providers, and native platforms is incomplete. |
 | 61 | Independent video/photo/developer products and Web Platform | Not Verified | Current Web and Windows shells are minimal; media modules are data abstractions, not complete editors. Authentication, Developer Studio UI, and integrated backend are absent. |
 | 62 | AIVO Agents Room | Partially Completed | `src/core/agents/agentsRoom.js`, `agentRuntime.js`, planner, and tests provide in-process foundations. Specialist agents, central orchestration, persistence, UI, approvals, audit history, and Android-to-Windows execution remain incomplete. |
 
